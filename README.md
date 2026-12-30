@@ -19,10 +19,10 @@ bun run build     # → outputs to dist/
 
 ## Web Awesome
 
-Web Awesome Pro **3.14.0** loads from the version-pinned kit CDN configured in
-`src/site.config.ts`. Do not copy the licensed Pro distribution into this public
-repository. The build needs no local Web Awesome package; visitors need access to
-the kit CDN for component JavaScript/styles and the Font Awesome CDN for icons.
+Web Awesome Free loads from the public CDN pinned in `src/site.config.ts`.
+No kit or local package is required. The layout loads the default theme, CSS
+utilities, and native styles before the site's custom styles. Icons load from
+the public Font Awesome CDN.
 
 `src/templates/Layout.tsx` uses `webawesome.loader.js`: React generates static HTML,
 not Lit declarative-shadow-root SSR. The loader discovers components and removes

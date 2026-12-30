@@ -14,8 +14,7 @@ export default {
 
     // WebAwesome configuration
     webawesome: {
-        version: "3.14.0",
         theme: "wa-palette-zach wa-theme-zach",
-        cdnBase: "https://ka-p.webawesome.com/kit/999eff129b244c1b/webawesome@3.14.0"
+        cdnBase: "https://ka-f.webawesome.com/webawesome@3.16.0"
     },
 };

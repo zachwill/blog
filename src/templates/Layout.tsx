@@ -87,7 +87,9 @@ export default function Layout({ title, navigationData, currentPath, children, f
         {ogData.image && <meta name="twitter:image" content={ogData.image} />}
         {ogData.imageAlt && <meta name="twitter:image:alt" content={ogData.imageAlt} />}
 
-        <link rel="stylesheet" href={`${siteConfig.webawesome.cdnBase}/styles/webawesome.css`} />
+        <link rel="stylesheet" href={`${siteConfig.webawesome.cdnBase}/styles/themes/default.css`} />
+        <link rel="stylesheet" href={`${siteConfig.webawesome.cdnBase}/styles/utilities.css`} />
+        <link rel="stylesheet" href={`${siteConfig.webawesome.cdnBase}/styles/native.css`} />
         <link rel="stylesheet" href="/assets/content.css" />
         <link rel="stylesheet" href="/assets/about.css" />
         <script type="module" src={`${siteConfig.webawesome.cdnBase}/webawesome.loader.js`}></script>
