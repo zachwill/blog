@@ -8,6 +8,7 @@ export const config = {
 export function Main() {
   return (
     <div className="wa-stack wa-gap-m">
+      <script type="module" src="/assets/datastar.js" />
       <h2>Datastar Test</h2>
 
       <wa-card

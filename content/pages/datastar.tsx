@@ -339,8 +339,7 @@ const MorpheusMatrixCard = () => (
       </div>
       <wa-comparison
         position={85}
-        data-on-mousemove="$slider = el.position"
-        data-on-touchmove="$slider = el.position"
+        data-on-change="$slider = el.position"
       >
         <img slot="before" src="/assets/morpheus-htmx.jpg" alt="Morpheus + htmx" />
         <img slot="after" src="/assets/morpheus-datastar.jpg" alt="Morpheus + Datastar" />
@@ -365,8 +364,7 @@ const MorpheusSpreadsheetCard = () => (
       </div>
       <wa-comparison
         position={85}
-        data-on-mousemove="$spreadsheet = el.position"
-        data-on-touchmove="$spreadsheet = el.position"
+        data-on-change="$spreadsheet = el.position"
       >
         <img slot="before" src="/assets/morpheus-datastar.jpg" alt="Morpheus + Datastar" />
         <img slot="after" src="/assets/matrix-datastar.jpg" alt="Morpheus + htmx" />
@@ -391,8 +389,7 @@ const MorpheusDuckDBCard = () => (
       </div>
       <wa-comparison
         position={85}
-        data-on-mousemove="$duckdb = el.position"
-        data-on-touchmove="$duckdb = el.position"
+        data-on-change="$duckdb = el.position"
       >
         <img slot="before" src="/assets/morpheus-datastar.jpg" alt="Morpheus + Datastar" />
         <img slot="after" src="/assets/matrix-rocket.jpg" alt="Morpheus + htmx" />
@@ -693,6 +690,7 @@ const TwoColumnSection = ({ left, right }: TwoColumnSectionProps) => {
 export function Main() {
   return (
     <div className="wa-stack wa-gap-l">
+      <script type="module" src="/assets/datastar.js" />
       <PageCSS />
 
       <TwoColumnSection

@@ -93,11 +93,10 @@ export default function Layout({ title, navigationData, currentPath, children, f
         <link rel="stylesheet" href="/assets/content.css" />
         <link rel="stylesheet" href="/assets/about.css" />
         <script type="module" src={`${siteConfig.webawesome.cdnBase}/webawesome.loader.js`}></script>
-        <script type="module" src="https://cdn.jsdelivr.net/gh/starfederation/datastar@main/bundles/datastar.js"></script>
       </head>
 
       <body className={`${siteConfig.webawesome.theme} wa-cloak`}>
-        {/* Register before deferred modules run; theme and readiness don't depend on Datastar. */}
+        {/* Register before the deferred Web Awesome loader runs. */}
         <script dangerouslySetInnerHTML={{ __html: `
           (() => {
             const colorScheme = window.matchMedia('(prefers-color-scheme: dark)');

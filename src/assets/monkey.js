@@ -1,5 +1,5 @@
 // monkey.js - A client-side HTMX patch for Datastar
-import { load, apply } from 'https://cdn.jsdelivr.net/gh/starfederation/datastar@main/bundles/datastar.js';
+import { load } from './datastar.js';
 
 const FETCH_EVENT = 'datastar-fetch';
 const PATCH_ELEMENTS = 'datastar-patch-elements';
@@ -151,7 +151,7 @@ const monkeyFetch = async ({ el }, url, method = 'GET') => {
           elements: html,
           selector: patch,
           mode: swap,
-          useViewTransition: transition,
+          useViewTransition: String(transition),
         }
       }
     }));
@@ -214,5 +214,3 @@ load({
   name: 'monkey',
   fn: ({ el }, url) => monkeyFetch({ el }, url, 'GET')
 });
-
-apply();

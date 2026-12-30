@@ -29,7 +29,9 @@ not Lit declarative-shadow-root SSR. The loader discovers components and removes
 `wa-cloak` (with its built-in two-second fallback). Initial post scrolling waits for
 `wa-discovery-complete`, rather than assuming the components load within 200 ms.
 System dark mode is applied before the components load and follows OS changes.
-Datastar remains unchanged and is not required for theme/loader initialization.
+
+Only the Datastar demos load `src/assets/datastar.js`. Keep the version pinned
+until their attributes and the custom action in `monkey.js` are migrated together.
 
 Keep `wa-palette-zach` and `wa-theme-zach` in `src/assets/theme.css`; their palette,
 typography, and spacing are intentional. The theme retains the beta-era heading
