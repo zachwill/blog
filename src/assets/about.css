@@ -55,86 +55,69 @@ wa-page[view="desktop"] .home-feed {
   }
 }
 
-#about-zach.about-drawer {
-  --size: min(28rem, 100dvi);
-  --spacing: 1.25rem;
+#about-zach {
+  --width: 29rem;
 }
 
-#about-zach.about-drawer::part(dialog) {
-  max-inline-size: 100dvi;
+#about-zach::part(dialog) {
+  max-block-size: calc(100dvh - 2rem);
 }
 
-#about-zach.about-drawer::part(header) {
-  align-items: center;
-  padding: 1.25rem .75rem 1.25rem var(--spacing);
-  border-bottom: 1px solid var(--wa-color-surface-border);
+#about-zach:not(:defined) {
+  display: none;
 }
 
-#about-zach.about-drawer::part(title) {
-  min-inline-size: 0;
-  font-size: 1rem;
-  font-weight: 550;
-}
-
-#about-zach.about-drawer::part(header-actions) {
-  align-self: flex-start;
-}
-
-#about-zach.about-drawer::part(close-button__base) {
-  min-inline-size: 44px;
-  min-block-size: 44px;
-}
-
-#about-zach.about-drawer::part(body) {
-  padding: 1.25rem var(--spacing);
+#about-zach::part(body) {
   overscroll-behavior: contain;
 }
 
-#about-zach.about-drawer::part(footer) {
-  padding: 1rem var(--spacing) max(1rem, env(safe-area-inset-bottom));
-  border-top: 1px solid var(--wa-color-surface-border);
-}
-
-#about-zach.about-drawer :is(h2, h3, p, ol) {
+:where(#about-zach) :is(h2, h3, p, ol) {
   margin: 0;
 }
 
-#about-zach.about-drawer .az-identity {
+.az-identity {
   display: grid;
-  grid-template-columns: 5.25rem minmax(0, 1fr);
+  grid-template-columns: 4rem minmax(0, 1fr);
   align-items: center;
-  gap: 1.125rem;
-  font-weight: 400;
+  gap: var(--wa-space-m);
 }
 
-#about-zach.about-drawer .az-portrait {
-  display: block;
+.az-identity img {
   inline-size: 100%;
   block-size: auto;
-  aspect-ratio: 1;
-  object-fit: cover;
-  border-radius: .625rem;
+  border-radius: var(--wa-border-radius-m);
 }
 
-#about-zach.about-drawer .az-name {
-  display: block;
-  font: inherit;
+.az-identity h2 {
   font-size: 1.5rem;
-  font-weight: 650;
-  letter-spacing: -.025em;
+  font-weight: 800;
   line-height: 1.15;
-  margin-bottom: .125rem;
+  letter-spacing: -.025em;
 }
 
-#about-zach.about-drawer .az-role {
-  display: block;
+.az-identity p {
   color: var(--wa-color-text-quiet);
-  font-size: .875rem;
+  font-size: var(--wa-font-size-s);
   line-height: 1.5;
 }
 
-#about-zach.about-drawer .az-timeline {
-  --az-row-gap: 1.125rem;
+@media (max-width: 30rem) {
+  #about-zach {
+    --spacing: 1rem;
+  }
+
+  #about-zach > article {
+    gap: 1rem;
+  }
+
+  .az-identity {
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+    gap: var(--wa-space-s);
+  }
+}
+
+.az-timeline {
+  --az-row-gap: .875rem;
   --az-timeline-inset: 1rem;
   --az-marker-size: .4375rem;
   list-style: none;
@@ -144,7 +127,7 @@ wa-page[view="desktop"] .home-feed {
   gap: var(--az-row-gap);
 }
 
-#about-zach.about-drawer .az-timeline > li {
+.az-timeline > li {
   position: relative;
   margin: 0;
   padding: 0;
@@ -152,7 +135,7 @@ wa-page[view="desktop"] .home-feed {
   line-height: 1.5;
 }
 
-#about-zach.about-drawer .az-timeline > li::before {
+.az-timeline > li::before {
   content: '';
   position: absolute;
   inset-inline-start: calc(-1 * var(--az-timeline-inset));
@@ -166,7 +149,7 @@ wa-page[view="desktop"] .home-feed {
 }
 
 /* Connect marker centers without changing the role text column. */
-#about-zach.about-drawer .az-timeline > li:not(:last-child)::after {
+.az-timeline > li:not(:last-child)::after {
   content: '';
   position: absolute;
   inset-inline-start: calc(-1 * var(--az-timeline-inset) + var(--az-marker-size) / 2 - .5px);
@@ -176,108 +159,106 @@ wa-page[view="desktop"] .home-feed {
   background: var(--wa-color-surface-border);
 }
 
-#about-zach.about-drawer .az-timeline > li:first-child::before {
+.az-timeline > li:first-child::before {
   background: var(--wa-color-brand-fill-loud);
 }
 
-#about-zach.about-drawer .az-date {
+.az-timeline .az-date {
   display: block;
   color: var(--wa-color-text-quiet);
   font-size: .8125rem;
   line-height: 1.45;
-  margin-top: .1875rem;
-  margin-bottom: 0;
+  font-variant-numeric: tabular-nums;
+  margin-top: .0625rem;
 }
 
-#about-zach.about-drawer .az-job {
+.az-timeline .az-job {
   font: inherit;
   font-weight: 600;
   font-size: .9375rem;
   line-height: 1.4;
 }
 
-#about-zach.about-drawer .az-detail {
+.az-timeline .az-detail {
   color: color-mix(in srgb, var(--wa-color-text-quiet) 70%, var(--wa-color-text-normal));
-  margin-top: .5rem;
-}
-
-#about-zach.about-drawer .az-overlap {
-  border-left: 2px solid var(--wa-color-surface-border);
-  margin-top: .625rem;
-  padding-left: .75rem;
+  margin-top: .25rem;
   text-wrap: pretty;
 }
 
-#about-zach.about-drawer .az-overlap strong {
+.az-timeline .az-overlap {
+  border-left: 2px solid var(--wa-color-surface-border);
+  margin-top: .5rem;
+  padding-left: .75rem;
+}
+
+.az-timeline .az-overlap strong {
   color: var(--wa-color-text-normal);
   font-weight: 550;
 }
 
-#about-zach.about-drawer .az-overlap .az-date {
-  margin-block-start: .125rem;
+@media (min-width: 31rem) {
+  .az-timeline > li,
+  .az-overlap {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    column-gap: .75rem;
+  }
+
+  .az-overlap,
+  .az-detail {
+    grid-column: 1 / -1;
+  }
 }
 
-#about-zach.about-drawer .az-overlap .az-detail {
-  margin-block-start: .25rem;
-}
-
-#about-zach.about-drawer .az-email {
-  --wa-color-neutral-fill-loud: #000;
-  --wa-color-neutral-on-loud: #fff;
+.az-links wa-button {
   inline-size: 100%;
+  --wa-color-neutral-fill-loud: #000;
+  --wa-color-neutral-border-loud: #000;
+  --wa-color-neutral-on-loud: #fff;
 }
 
-.wa-dark #about-zach.about-drawer .az-email {
-  --wa-color-neutral-fill-loud: #656a7b;
-  --wa-color-mix-hover: var(--wa-color-neutral-70) 12%;
-}
-
-#about-zach.about-drawer .az-email::part(base) {
-  min-block-size: 2.875rem;
-  font-size: 1rem;
+.az-links wa-button::part(base) {
   justify-content: center;
+  min-block-size: 44px;
+  block-size: auto;
+  gap: 8px;
+  font-size: .875rem;
 }
 
-#about-zach.about-drawer .az-email svg {
-  inline-size: 1.125rem;
-  block-size: 1.125rem;
+.az-links wa-button::part(end) {
+  display: none;
+}
+
+/* Center the pair of columns while keeping both labels left-aligned. */
+.az-links wa-button::part(label) {
+  flex: 0 1 10em;
+  text-align: start;
+}
+
+.az-links wa-button::part(start) {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  flex: 0 0 24px;
+  min-inline-size: 0;
+}
+
+.az-links [slot="start"] {
   display: block;
+  margin-inline: 0;
+  max-inline-size: none;
 }
 
-@media (max-width: 420px) {
-  #about-zach.about-drawer {
-    --spacing: 1rem;
-  }
-
-  #about-zach.about-drawer .az-identity {
-    grid-template-columns: 4.5rem minmax(0, 1fr);
-    gap: 1rem;
-  }
-
-  #about-zach.about-drawer .az-name {
-    font-size: 1.375rem;
-  }
+.az-links svg {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
 }
 
-@media (max-width: 340px) {
-  #about-zach.about-drawer .az-identity {
-    grid-template-columns: 3.75rem minmax(0, 1fr);
-    gap: .875rem;
-  }
-
-  #about-zach.about-drawer .az-name {
-    font-size: 1.25rem;
-  }
-
-  #about-zach.about-drawer .az-role {
-    font-size: .8125rem;
-  }
-}
-
-/* Keep more of the timeline visible on short screens. */
-@media (max-height: 640px) {
-  #about-zach.about-drawer::part(footer) {
-    padding-block: .75rem max(.75rem, env(safe-area-inset-bottom));
+@media (prefers-reduced-motion: reduce) {
+  #about-zach {
+    --show-duration: 0ms;
+    --hide-duration: 0ms;
   }
 }
 

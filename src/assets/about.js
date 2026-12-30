@@ -1,20 +1,22 @@
-const drawer = document.querySelector('#about-zach');
+const dialog = document.querySelector('#about-zach');
 
-if (drawer) {
-  await Promise.all(['wa-drawer', 'wa-button'].map(tag => customElements.whenDefined(tag)));
-  let opener;
-
-  document.addEventListener('click', event => {
-    const trigger = event.composedPath().find(node =>
-      node instanceof Element && node.hasAttribute('data-about-zach')
-    );
-    if (!trigger) return;
-
-    opener = trigger;
-    trigger.focus({ preventScroll: true });
-    drawer.open = true;
-  });
-
-  // Leave mobile navigation open underneath and return to the button that opened About.
-  drawer.addEventListener('wa-after-hide', () => opener?.focus({ preventScroll: true }));
+// Web Awesome 3.16 dismisses on pointerdown. Keep the modal in place until
+// release so a held tap can't follow an archive link underneath it.
+function onBackdrop(event) {
+  const panel = event.composedPath()[0];
+  if (!(panel instanceof HTMLDialogElement)) return false;
+  const { left, right, top, bottom } = panel.getBoundingClientRect();
+  return event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom;
 }
+
+let pressedBackdrop = false;
+dialog.addEventListener('pointerdown', event => {
+  const outside = onBackdrop(event);
+  pressedBackdrop = outside && event.isPrimary && event.button === 0;
+  if (outside) event.stopPropagation();
+}, { capture: true });
+
+dialog.addEventListener('click', event => {
+  if (pressedBackdrop && onBackdrop(event)) dialog.open = false;
+  pressedBackdrop = false;
+});

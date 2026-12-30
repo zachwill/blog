@@ -1,5 +1,5 @@
 export { About } from './About';
-export { AboutDrawer } from './AboutDrawer';
+export { AboutDialog } from './AboutDialog';
 export { AboutButton } from './AboutButton';
 export { RecentPosts } from './RecentPosts';
 

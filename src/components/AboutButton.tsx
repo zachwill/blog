@@ -5,7 +5,7 @@ export function AboutButton({ location }: { location: 'sidebar' | 'footer' }) {
     <wa-button
       id={`about-${location}-trigger`}
       className="about-trigger"
-      data-about-zach={location}
+      data-dialog="open about-zach"
       type="button"
       variant="neutral"
       appearance="filled"

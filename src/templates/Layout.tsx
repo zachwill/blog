@@ -1,6 +1,6 @@
 import React, { ReactNode } from 'react';
 import siteConfig from '../site.config';
-import { AboutDrawer, Header, Nav } from '../components';
+import { AboutDialog, Header, Nav } from '../components';
 
 interface NavigationData {
   postsByYear: Record<string, Array<{
@@ -126,7 +126,7 @@ export default function Layout({ title, navigationData, currentPath, children, f
           {footer && <footer slot="main-footer">{footer}</footer>}
         </wa-page>
 
-        <AboutDrawer />
+        <AboutDialog />
         <script type="module" src="/assets/about.js"></script>
       </body>
     </html>
